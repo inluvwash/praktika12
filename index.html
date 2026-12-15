@@ -95,7 +95,14 @@
         <div><p class="eyebrow">Твоя идея здесь</p><h2>Предложи свою идею</h2><p>Добавьте новую идею в галерею, возможно, я воплощу её в жизнь.</p></div>
         <form id="addWorkForm" class="add-form">
           <label>Название работы<input name="title" type="text" placeholder="Например, Летний букет" required minlength="2" maxlength="45"></label>
-          <label>Направление<select name="category" required><option value="oil">Живопись маслом</option><option value="wear">Роспись одежды</option><option value="clay">Лепка из глины</option></select></label>
+          <label>Направление
+  <select name="category" required>
+    <option value="" disabled selected>Выберите направление</option>
+    <option value="oil">Живопись маслом</option>
+    <option value="wear">Роспись одежды</option>
+    <option value="clay">Лепка из глины</option>
+  </select>
+</label>
           <label class="full-field">Короткое описание<textarea name="description" rows="2" placeholder="Расскажите о работе…" required minlength="5" maxlength="120"></textarea></label>
           <button class="button button-primary" type="submit">＋ Добавить идею</button>
           <p class="form-message full-field" id="addMessage" role="status"></p>
