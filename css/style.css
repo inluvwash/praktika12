@@ -38,3 +38,46 @@
 .work-card:hover { transform: none; }
 .work-info p { margin-bottom: 0; }
 .card-open, .work-dialog { display: none !important; }
+
+/* Lighthouse: оптимизация отрисовки */
+
+/* Убираем лишнюю нагрузку от размытия */
+.page-orb {
+    filter: none;
+}
+
+/* Упрощаем тени на мобильных устройствах */
+@media (max-width: 640px) {
+    .about-card,
+    .work-card,
+    .contact-form,
+    .portrait-frame,
+    .table-wrap {
+        box-shadow: none;
+    }
+
+    .page-orb {
+        opacity: 0.25;
+    }
+}
+
+/* Уменьшаем количество перерисовок */
+@media (hover: none) {
+    .button:hover,
+    .work-card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* Отложенная отрисовка секций ниже первого экрана */
+
+#about,
+#works,
+.add-section,
+#catalog,
+#contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 750px;
+}
+
